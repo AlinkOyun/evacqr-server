@@ -1,0 +1,49 @@
+/* Общие токены и базовые стили. Палитра взята из пожарной сигнализации:
+   зелёный — путь эвакуации, красный — «вы здесь» и опасные действия. */
+:root {
+  --ink: #16211b;
+  --muted: #56655c;
+  --paper: #eef2ee;
+  --panel: #ffffff;
+  --line: #cfd8d1;
+  --green: #0b7a4f;
+  --green-dark: #075b3b;
+  --green-tint: #e2f1e9;
+  --red: #d62f2f;
+  --red-dark: #a82222;
+  --amber: #b36b00;
+  --focus: #1456c8;
+  --radius: 8px;
+  --font: "Segoe UI", Roboto, "Helvetica Neue", Arial, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; margin: 0; }
+body {
+  font: 16px/1.45 var(--font);
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+.plan-svg { display: block; width: 100%; height: 100%; touch-action: none; user-select: none; -webkit-user-select: none; background: #fff; cursor: grab; }
+.is-panning .plan-svg { cursor: grabbing; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- демонстрационный маршрут ----------
+   Пунктир с бегущими штрихами означает «демонстрационный»: подтверждённые маршруты рисовались бы сплошной линией. */
+.route-casing { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; }
+.route-line { fill: none; stroke: #0a6c8f; stroke-width: 5; stroke-dasharray: 12 9; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; pointer-events: none; animation: route-flow 1.2s linear infinite; }
+@keyframes route-flow { to { stroke-dashoffset: -21; } }
+@media (prefers-reduced-motion: reduce) { .route-line { animation: none; } }
+.exit-dot { fill: var(--green); stroke: #fff; stroke-width: 3; }
+.exit-tag { fill: var(--green-dark); stroke: #fff; stroke-width: 2; }
+.exit-text { fill: #fff; font: 700 13px var(--font); text-anchor: middle; pointer-events: none; }
+.demo-badge { display: inline-block; background: #fff3d6; color: #8a5a00; border: 1px solid #e0b25c; border-radius: 6px; padding: 1px 8px; font-size: .78rem; font-weight: 700; }
